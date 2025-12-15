@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* National Palette */
+  /* National Palette - Refined */
+  --kz-blue: #00AFCA;
+  /* Official Turquoise */
+  --kz-gold: #FFC425;
+  /* Mikado Yellow / Rich Gold */
+
+  /* Modern Dark Theme Base */
+  --background: #020617;
+  /* Slate 950 */
+  --foreground: #F8FAFC;
+  /* Slate 50 */
+
+  --card: #0F172A;
+  /* Slate 900 */
+  --card-foreground: #F8FAFC;
+
+  --primary: #00A3E0;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #FDB913;
+  --secondary-foreground: #020617;
+
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+
+  --border: #1E293B;
+  --input: #1E293B;
+  --ring: #00A3E0;
 }
 
-@theme inline {
+@theme {
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-kz-blue: var(--kz-blue);
+  --color-kz-gold: var(--kz-gold);
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
 }
